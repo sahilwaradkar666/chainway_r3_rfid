@@ -1,7 +1,7 @@
 name: chainway_r3_rfid
 description: "A new Flutter plugin project."
 version: 0.0.1
-homepage:
+homepage: https://github.com/sahilwaradkar666/chainway_r3_rfid.git
 
 environment:
   sdk: ^3.10.0
