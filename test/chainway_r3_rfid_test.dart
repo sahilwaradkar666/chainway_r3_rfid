@@ -24,6 +24,6 @@ void main() {
     MockChainwayR3RfidPlatform fakePlatform = MockChainwayR3RfidPlatform();
     ChainwayR3RfidPlatform.instance = fakePlatform;
 
-    expect(await chainwayR3RfidPlugin.getPlatformVersion(), '42');
+    expect(await chainwayR3RfidPlugin.getReaderVersion(), '42');
   });
 }

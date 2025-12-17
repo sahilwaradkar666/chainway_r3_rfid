@@ -157,7 +157,7 @@ class BleManager(
                         val epc = "E200%016d".format(count)
                         val rssi = -50 - (count % 30)
 
-                        tagStreamHandler.sendTag(epc, rssi, count)
+//                        tagStreamHandler.sendTag(epc, rssi, count)
                     } catch (e: InterruptedException) {
                         break
                     }

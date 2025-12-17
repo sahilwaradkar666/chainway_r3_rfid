@@ -1,10 +1,12 @@
 package com.example.chainway_r3_rfid
 
-import io.flutter.plugin.common.EventChannel
 import android.os.Handler
 import android.os.Looper
+import com.rscja.deviceapi.entity.UHFTAGInfo
+import io.flutter.plugin.common.EventChannel
 
 class TagStreamHandler : EventChannel.StreamHandler {
+
     private var eventSink: EventChannel.EventSink? = null
     private val mainHandler = Handler(Looper.getMainLooper())
 
@@ -16,23 +18,14 @@ class TagStreamHandler : EventChannel.StreamHandler {
         eventSink = null
     }
 
-    fun sendTag(epc: String, rssi: Int, count: Int) {
-        mainHandler.post {
-            eventSink?.let { sink ->
-                val tagData = hashMapOf<String, Any>(
-                    "epc" to epc,
-                    "rssi" to rssi,
-                    "count" to count,
-                    "timestamp" to System.currentTimeMillis()
-                )
-                sink.success(tagData)
-            }
-        }
-    }
+    fun emitTag(tag: UHFTAGInfo) {
+        val data = mapOf(
+            "epc" to tag.epc,
+            "rssi" to tag.rssi
+        )
 
-    fun sendError(errorCode: String, errorMessage: String) {
         mainHandler.post {
-            eventSink?.error(errorCode, errorMessage, null)
+            eventSink?.success(data)
         }
     }
 }
